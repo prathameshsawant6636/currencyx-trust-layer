@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CurrencyX - Smart Money Utility</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <main class="container">
+
+        <header>
+            <div class="logo">💱</div>
+            <div>
+                <h1>CurrencyX</h1>
+                <p>Smart Money Utility · 195+ Countries</p>
+            </div>
+            <div class="live"><span></span>Live</div>
+        </header>
+
+        <section class="card">
+
+            <div class="title">
+                <div>
+                    <small>CURRENCY CONVERTER</small>
+                    <h2>Convert Your Money</h2>
+                    <p>Pick any country, get the latest exchange rate.</p>
+                </div>
+                <div class="money">💰</div>
+            </div>
+
+            <label for="amount">Amount</label>
+            <div class="amount-box">
+                <span id="amountSymbol">₹</span>
+                <input type="text" id="amount" value="1000" placeholder="Enter amount" inputmode="decimal">
+            </div>
+            <small class="calc-hint">💡 Tip: type expressions like "100+50" or "200*3" and press Enter</small>
+
+            <div class="quick-amounts">
+                <button data-amt="10">10</button>
+                <button data-amt="50">50</button>
+                <button data-amt="100">100</button>
+                <button data-amt="500">500</button>
+                <button data-amt="1000">1K</button>
+            </div>
+
+            <div class="currency-area">
+
+                <div class="currency">
+                    <label for="fromCountry">From Country <button type="button" class="fav-star" id="fromFav"
+                            title="Add to favorites">☆</button></label>
+                    <input type="text" id="fromSearch" class="country-search" placeholder="Search country...">
+                    <div class="select-box">
+                        <select id="fromCountry" size="1"></select>
+                    </div>
+                </div>
+
+                <button id="swapBtn" class="swap" title="Swap currencies" aria-label="Swap">⇄</button>
+
+                <div class="currency">
+                    <label for="toCountry">To Country <button type="button" class="fav-star" id="toFav"
+                            title="Add to favorites">☆</button></label>
+                    <input type="text" id="toSearch" class="country-search" placeholder="Search country...">
+                    <div class="select-box">
+                        <select id="toCountry" size="1"></select>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="favorites-bar" id="favoritesBar" hidden>
+                <p>⭐ Favorites <small>(tap to set as From)</small></p>
+                <div class="fav-chips" id="favChips"></div>
+            </div>
+
+            <button id="convertBtn" class="convert">
+                Convert Currency →
+            </button>
+
+            <div class="result">
+                <small>CONVERTED AMOUNT</small>
+                <h2 id="result">$ 0.00</h2>
+                <p id="rate">Exchange rate will appear here</p>
+                <button id="copyBtn" class="copy">Copy</button>
+
+                <div class="rate-intel" id="rateIntel" hidden>
+                    <div class="intel-row">
+                        <span id="changeBadge" class="change-badge">—</span>
+                        <span id="lastUpdated">Last updated: —</span>
+                    </div>
+                    <svg id="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"></svg>
+                    <p class="intel-caption">7-day trend</p>
+                </div>
+            </div>
+
+            <div class="travel-toggle">
+                <label><input type="checkbox" id="travelModeToggle"> ✈️ Travel Mode</label>
+            </div>
+            <div class="travel-card" id="travelCard" hidden>
+                <p>In <strong id="travelCountry"></strong>, your converted amount is roughly:</p>
+                <div id="travelBreakdown" class="travel-breakdown"></div>
+                <small>Approximate estimates for illustration — actual prices vary by city and season.</small>
+            </div>
+
+            <div class="quick">
+                <p>Quick Convert</p>
+                <div class="quick-buttons">
+                    <button data-from="India" data-to="United States">🇮🇳 India → 🇺🇸 USA</button>
+                    <button data-from="United States" data-to="India">🇺🇸 USA → 🇮🇳 India</button>
+                    <button data-from="Germany" data-to="India">🇩🇪 Germany → 🇮🇳 India</button>
+                    <button data-from="United Kingdom" data-to="India">🇬🇧 UK → 🇮🇳 India</button>
+                </div>
+            </div>
+
+            <!-- ===== NEW: Trust Layer ===== -->
+            <section class="trust" id="trustPanel" aria-labelledby="trustTitle">
+                <p class="trust-title" id="trustTitle">🛡️ Trust Layer
+                    <small>Real cost check: rate + fees = what you actually get</small>
+                </p>
+                <div class="trust-grid">
+                    <div>
+                        <label for="quotedRate">Offered rate (1 <b id="tFrom">—</b> = ? <b id="tTo">—</b>)</label>
+                        <input type="number" id="quotedRate" step="any" min="0" placeholder="e.g. 91.20">
+                    </div>
+                    <div>
+                        <label for="feeAmount">Fixed fee (in <b id="tFee">—</b>)</label>
+                        <input type="number" id="feeAmount" step="any" min="0" placeholder="0">
+                    </div>
+                    <div class="full">
+                        <label for="receivedAmount">Actually received (optional, in <b id="tRecv">—</b>)</label>
+                        <input type="number" id="receivedAmount" step="any" min="0"
+                            placeholder="Fill this to find hidden charges">
+                    </div>
+                </div>
+                <button id="trustBtn" class="convert trust-btn">Check real cost →</button>
+                <div class="trust-out" id="trustOut" hidden aria-live="polite"></div>
+                <div class="trust-log" id="trustLogBox" hidden>
+                    <div class="history-head">
+                        <p>Saved transactions <small>(vs reference rate)</small></p>
+                        <button id="clearTrustLog">Clear</button>
+                    </div>
+                    <ul id="trustLog"></ul>
+                </div>
+            </section>
+            <!-- ===== /Trust Layer ===== -->
+
+            <div class="alerts">
+                <p>🔔 Rate Alerts <small>(checked whenever you convert, while this tab is open)</small></p>
+                <div class="alert-row">
+                    <select id="alertDirection">
+                        <option value="above">Notify when rate goes above</option>
+                        <option value="below">Notify when rate goes below</option>
+                    </select>
+                    <input type="number" id="alertTarget" placeholder="Target rate" step="any">
+                    <button id="addAlertBtn">Add</button>
+                </div>
+                <ul id="alertsList"></ul>
+            </div>
+
+            <div class="history" id="historySection" hidden>
+                <div class="history-head">
+                    <p>Recent Conversions</p>
+                    <button id="clearHistoryBtn">Clear</button>
+                </div>
+                <ul id="historyList"></ul>
+            </div>
+
+        </section>
+
+        <div class="features">
+            <div>
+                🌍
+                <strong>195+ Countries</strong>
+                <small>Every currency covered</small>
+            </div>
+            <div>
+                ⚡
+                <strong>Fast</strong>
+                <small>Instant conversion</small>
+            </div>
+            <div>
+                📱
+                <strong>Responsive</strong>
+                <small>Mobile friendly</small>
+            </div>
+        </div>
+
+        <footer>
+            Internal Hackathon Project • CurrencyX
+        </footer>
+
+    </main>
+
+    <script src="simple.js"></script>
+</body>
+
+</html>
